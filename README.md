@@ -23,10 +23,12 @@ The frontend sends `{ imageDataUrl, persona }` to `POST /api/analyze`. Set `VITE
 
 ## Deploy
 
-1. Push this repository to GitHub.
-2. Import it into Vercel using the included `vercel.json`. Set `VITE_API_URL` to the Render API URL before deploying.
-3. Create a Render Web Service from the same repository. Render can use the included `render.yaml`, or set the build command to `npm install` and start command to `npm run server`.
-4. Add `GEMINI_API_KEY` to Render environment variables. Set `FRONTEND_ORIGIN` to the Vercel URL.
+This repository uses a root Vite app; there is no `client/` directory and the API entry point is `server/index.js`.
+
+1. Import `bagchiswarnavo4-droid/faru-food-analyzer` into Vercel. Keep the Root Directory at the repository root, use the Vite preset, and set the build-time variable `VITE_API_URL` to the Render API URL.
+2. Create a Render Web Service from the same repository. Use build command `npm install` and start command `npm run server`, or use the included `render.yaml`.
+3. Add `GEMINI_API_KEY` to Render environment variables. Render supplies `PORT` automatically; set `FRONTEND_ORIGIN` to the deployed Vercel URL.
+4. After both services deploy, test camera capture and **Analyze meal** in the Vercel app. The selected persona is sent to `POST /api/analyze` with the captured image.
 
 Never put `GEMINI_API_KEY` in a `VITE_` variable or commit it to the repository.
 # React + Vite
